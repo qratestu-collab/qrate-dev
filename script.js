@@ -339,6 +339,7 @@ document.addEventListener('DOMContentLoaded', () => {
         await emailjs.send(serviceId, templateId, templateParams, {
           publicKey: publicKey,
         });
+        document.dispatchEvent(new CustomEvent('qrate:enquiry-sent', { detail: { service: templateParams.service } }));
 
         if (statusBox) {
           statusBox.innerHTML = `

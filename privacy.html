@@ -145,7 +145,7 @@
           <dl class="policy-list">
             <div><dt>A. Consultation &amp; Inquiry Data</dt><dd>When you submit an inquiry via our contact form or schedule a director session via Calendly, we collect your name, institutional email address, organization name, country, and project brief. This is processed under the legal basis of <em>contractual necessity</em> and <em>legitimate interest</em> to respond to your request.</dd></div>
             <div><dt>B. Strategic Intel &amp; Framework Downloads</dt><dd>Access to our open-source playbooks, budget calculators, and field checklists requires minimal institutional identification to prevent automated scraping and understand resource utility.</dd></div>
-            <div><dt>C. Technical &amp; Aggregate Analytics</dt><dd>We collect aggregated, anonymized technical telemetry (browser type, operating system, approximate geographic country, time spent per case study) without collecting personal fingerprinting identifiers.</dd></div>
+            <div><dt>C. Technical &amp; Aggregate Analytics</dt><dd>Only if you press &ldquo;Accept&rdquo; on our cookie banner, we use Google Analytics to understand how the site is used: which pages are visited, approximate country and city, device and browser type, how visitors found us (for example a search engine, social media or a link) and time spent on pages. Google Analytics uses a randomly generated cookie ID, not your name or email address, and we see these figures only as aggregate reports. This is processed on the legal basis of your <em>consent</em>, which you can withdraw at any time.</dd></div>
           </dl>
         </div>
       </article>
@@ -161,7 +161,7 @@
               </thead>
               <tbody>
                 <tr><th scope="row">Strictly Essential</th><td>Session persistence, security headers, form anti-CSRF token verification, and cookie preference storage.</td><td>1 Year</td><td>Active (Mandatory)</td></tr>
-                <tr><th scope="row">Performance &amp; Analytics</th><td>Anonymized traffic metrics, reading depth evaluation, and performance monitoring. No cross-site advertising tracking.</td><td>90 Days</td><td>Consent Required</td></tr>
+                <tr><th scope="row">Performance &amp; Analytics</th><td>Google Analytics cookies (<code>_ga</code>, <code>_ga_*</code>) used for aggregate traffic metrics, reading depth and how visitors find us. Not set unless you accept. No advertising, Google Signals or cross-site tracking.</td><td>90 Days</td><td>Consent Required</td></tr>
               </tbody>
             </table>
           </div>
@@ -185,6 +185,7 @@
             <li><strong>GitHub Pages &amp; CDN Infrastructure:</strong> Secure, encrypted static hosting and global asset delivery.</li>
             <li><strong>Calendly LLC:</strong> Direct director consultation scheduling (SOC 2 Type II certified).</li>
             <li><strong>EmailJS / Google Workspace:</strong> Encrypted inquiry routing with multi-factor authentication.</li>
+            <li><strong>Google Analytics (Google LLC):</strong> Aggregate website usage statistics, only after you accept analytics cookies. Data is kept for 14 months.</li>
           </ul>
         </div>
       </article>
@@ -294,6 +295,7 @@
   </footer>
 
   <script src="script.js?v=r4"></script>
+  <script src="/analytics.js?v=1" defer></script>
 <script defer src="/vendor/gsap.min.js?v=3.15.1"></script>
 <script defer src="/vendor/ScrollTrigger.min.js?v=3.15.1"></script>
 <script defer src="/vendor/lenis.min.js?v=1.3.30"></script>
