@@ -13,14 +13,14 @@
 .reader-toolbar { flex-wrap: wrap; justify-content: space-between; padding: .5rem; }
 .reader-toolbar[hidden] { display: none; }
 .reader-toolbar button, .reader-toolbar select {
-  min-height: 2.75rem; padding: .35rem .65rem; border: 1px solid rgb(250 247 245 / 44%); border-radius: .35rem;
+  min-height: 2.75rem; padding: .35rem .65rem; border: 1px solid rgb(250 247 245 / 72%); border-radius: .35rem;
   background: var(--ink); color: var(--paper); font: 500 .9rem/1.15 var(--font-body); cursor: pointer;
 }
 .reader-navigation { max-width: 100%; min-width: 0; }
 .reader-navigation label { min-width: 0; }
 .reader-navigation button { min-width: 2.75rem; font-size: 1.2rem; }
 .reader-toolbar select { max-width: 14rem; width: 100%; appearance: auto; }
-.reader-toolbar button:disabled { opacity: .4; cursor: default; }
+.reader-toolbar button:disabled { opacity: .55; cursor: default; }
 .reader-toolbar button:hover:enabled, .reader-toolbar button[aria-pressed="true"] { color: var(--ink); background: var(--paper); }
 .brand-reader :focus-visible, .guide-pick:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
 .reader-viewport { width: 100%; aspect-ratio: 798.45 / 612; overflow: auto; background: var(--ink); overscroll-behavior-x: contain; touch-action: pan-y pinch-zoom; }

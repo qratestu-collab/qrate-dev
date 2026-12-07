@@ -1,0 +1,180 @@
+/* Push-down menu. One menu for desktop and mobile: the Menu button slides the
+   whole page down and reveals the links on an Impact Night panel above it.
+   Built by nav.js from the links in #mobile-menu. Palette from AGENTS.md. */
+:root {
+  --qn-night: #09131F;
+  --qn-night-2: #101d2c;
+  --qn-orange: #FF6B35;
+  --qn-yellow: #FEDC50;
+  --qn-white: #FAF7F5;
+  --qn-muted: #c9ced6;
+  --qn-rule: rgba(250, 247, 245, .14);
+  --qn-ease: cubic-bezier(.76, 0, .24, 1);
+  --qn-ease-out: cubic-bezier(.16, 1, .3, 1);
+  --qn-dur: .9s;
+  --qn-h: min(40rem, 92svh);
+  --qn-head: 4.5rem;
+}
+
+/* The old centred links and the two-bar toggle give way to one Menu button */
+.qn-ready #main-header .nav-center-links,
+.qn-ready #main-header .mobile-nav-toggle,
+.qn-ready #mobile-menu { display: none !important; }
+
+/* ---------- Menu button ---------- */
+.qn-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.qn-toggle {
+  display: inline-flex; align-items: center; gap: .7rem;
+  height: 2.5rem; padding: 0 .95rem 0 1.1rem;
+  border: 1px solid rgba(250, 247, 245, .28); border-radius: 999px;
+  background: transparent; color: var(--qn-white);
+  font: 500 .9rem/1 'Geist', system-ui, sans-serif; letter-spacing: .01em;
+  cursor: pointer; pointer-events: auto;
+  transition: background-color .3s ease, border-color .3s ease, color .3s ease;
+}
+.qn-toggle:hover { border-color: var(--qn-white); }
+.qn-toggle:focus-visible { outline: 3px solid var(--qn-orange); outline-offset: 3px; }
+.qn-toggle-label { position: relative; display: inline-grid; overflow: hidden; height: 1em; }
+.qn-toggle-label span { grid-area: 1 / 1; transition: transform .6s var(--qn-ease); }
+.qn-toggle-label span + span { transform: translateY(110%); }
+.qn-toggle-bars { position: relative; width: 1.1rem; height: .7rem; }
+.qn-toggle-bars i {
+  position: absolute; left: 0; width: 100%; height: 1.5px; border-radius: 2px;
+  background: currentColor; transition: transform .6s var(--qn-ease), top .6s var(--qn-ease);
+}
+.qn-toggle-bars i:first-child { top: 0; }
+.qn-toggle-bars i:last-child { top: calc(100% - 1.5px); }
+
+.qn-open .qn-toggle { background: var(--qn-white); border-color: var(--qn-white); color: var(--qn-night); }
+.qn-open .qn-toggle-label span:first-child { transform: translateY(-110%); }
+.qn-open .qn-toggle-label span + span { transform: translateY(0); }
+.qn-open .qn-toggle-bars i:first-child { top: calc(50% - .75px); transform: rotate(45deg); }
+.qn-open .qn-toggle-bars i:last-child { top: calc(50% - .75px); transform: rotate(-45deg); }
+
+/* Header stays above the panel; on light sections the logo turns white again when open */
+.qn-ready #main-header { z-index: 120 !important; }
+.qn-open #main-header .brand-wordmark { fill: var(--qn-white) !important; }
+.qn-open #main-header { background: var(--qn-night) !important; border-bottom-color: var(--qn-rule) !important; }
+
+/* ---------- The panel ---------- */
+.qn-drawer {
+  position: fixed; inset: 0 0 auto 0; z-index: 110;
+  height: var(--qn-h);
+  padding: calc(var(--qn-head) + clamp(1.5rem, 4vw, 3rem)) clamp(1rem, 5vw, 5rem) clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--qn-night); color: var(--qn-white);
+  display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem);
+  transform: translateY(-100%);
+  transition: transform var(--qn-dur) var(--qn-ease), visibility 0s linear var(--qn-dur);
+  visibility: hidden;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.qn-open .qn-drawer { transform: translateY(0); visibility: visible; transition: transform var(--qn-dur) var(--qn-ease); }
+
+/* Thin orange line along the panel's bottom edge, drawn in after it lands */
+.qn-drawer::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: var(--qn-orange); transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform .5s var(--qn-ease);
+}
+.qn-open .qn-drawer::after { transform: scaleX(1); transition: transform 1s var(--qn-ease-out) .45s; }
+
+.qn-links { list-style: none; margin: 0; padding: 0; align-self: end; counter-reset: qn; }
+.qn-links li { overflow: hidden; border-top: 1px solid var(--qn-rule); }
+.qn-links li:last-child { border-bottom: 1px solid var(--qn-rule); }
+.qn-links a {
+  display: flex; align-items: baseline; gap: 1.1rem;
+  padding: .35rem 0; color: var(--qn-white); text-decoration: none;
+  font: 650 clamp(1.7rem, 3.6vw, 2.9rem)/1.12 'Bricolage Grotesque', 'Geist', system-ui, sans-serif;
+  letter-spacing: -.025em;
+  transform: translateY(105%);
+  transition: transform .5s var(--qn-ease), color .25s ease;
+}
+.qn-links a::before {
+  counter-increment: qn; content: counter(qn, decimal-leading-zero);
+  font: 500 .78rem/1 'Geist', system-ui, sans-serif; letter-spacing: .04em;
+  color: var(--qn-muted); min-width: 1.5rem; transform: translateY(-.9em);
+}
+.qn-links a .qn-arrow {
+  margin-left: auto; align-self: center; width: 1.3rem; height: 1.3rem; color: var(--qn-orange);
+  opacity: 0; transform: translateX(-.6rem); transition: opacity .3s ease, transform .4s var(--qn-ease-out);
+}
+.qn-links a:hover, .qn-links a:focus-visible { color: var(--qn-orange); }
+.qn-links a:hover .qn-arrow, .qn-links a:focus-visible .qn-arrow { opacity: 1; transform: none; }
+.qn-links a:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.qn-links a[aria-current="page"] { color: var(--qn-yellow); }
+.qn-links a[aria-current="page"] .qn-arrow { display: none; }
+
+.qn-open .qn-links a { transform: none; transition: transform .9s var(--qn-ease-out), color .25s ease; }
+.qn-open .qn-links li:nth-child(1) a { transition-delay: .28s, 0s; }
+.qn-open .qn-links li:nth-child(2) a { transition-delay: .32s, 0s; }
+.qn-open .qn-links li:nth-child(3) a { transition-delay: .36s, 0s; }
+.qn-open .qn-links li:nth-child(4) a { transition-delay: .40s, 0s; }
+.qn-open .qn-links li:nth-child(5) a { transition-delay: .44s, 0s; }
+.qn-open .qn-links li:nth-child(6) a { transition-delay: .48s, 0s; }
+.qn-open .qn-links li:nth-child(7) a { transition-delay: .52s, 0s; }
+.qn-open .qn-links li:nth-child(8) a { transition-delay: .56s, 0s; }
+
+.qn-side {
+  align-self: end; display: grid; gap: 1.6rem;
+  opacity: 0; transform: translateY(1rem);
+  transition: opacity .3s ease, transform .4s var(--qn-ease);
+}
+.qn-open .qn-side { opacity: 1; transform: none; transition: opacity .8s ease .55s, transform .9s var(--qn-ease-out) .55s; }
+.qn-side h2 {
+  margin: 0 0 .55rem; font: 500 .75rem/1 'Geist', system-ui, sans-serif;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--qn-muted);
+}
+.qn-side p { margin: 0; color: var(--qn-muted); font: 400 1rem/1.5 'Geist', system-ui, sans-serif; max-width: 22rem; }
+.qn-side a.qn-line { color: var(--qn-white); text-decoration: none; font: 500 1.05rem/1.6 'Geist', system-ui, sans-serif; }
+.qn-side a.qn-line:hover, .qn-side a.qn-line:focus-visible { color: var(--qn-orange); }
+.qn-side a:focus-visible { outline: 3px solid var(--qn-orange); outline-offset: 3px; border-radius: 4px; }
+.qn-social { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.qn-cta {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem 1.25rem; border-radius: 999px;
+  background: var(--qn-orange); color: var(--qn-night); text-decoration: none;
+  font: 600 1rem/1 'Geist', system-ui, sans-serif;
+  transition: background-color .25s ease, transform .4s var(--qn-ease-out);
+}
+.qn-cta svg { width: 1.1rem; height: 1.1rem; transition: transform .4s var(--qn-ease-out); }
+.qn-cta:hover { background: var(--qn-yellow); }
+.qn-cta:hover svg { transform: translateX(.25rem); }
+
+/* ---------- The page that gets pushed ---------- */
+.qn-ready .qn-push { transition: transform var(--qn-dur) var(--qn-ease), filter var(--qn-dur) var(--qn-ease); }
+.qn-open .qn-push { transform: translateY(var(--qn-h)); filter: brightness(.55); }
+
+/* Dim layer over the pushed page: clicking it closes the menu */
+.qn-scrim {
+  position: fixed; inset: 0; z-index: 105; background: transparent; border: 0; padding: 0;
+  pointer-events: none; cursor: n-resize;
+}
+.qn-open .qn-scrim { pointer-events: auto; }
+.qn-open .ds-progress, .qn-open #progress { opacity: 0; }
+
+/* ---------- Small screens: the panel takes the full screen ---------- */
+@media (max-width: 52rem) {
+  :root { --qn-h: 100svh; }
+  .qn-drawer { grid-template-columns: 1fr; align-content: space-between; gap: 2rem; padding-top: calc(var(--qn-head) + 1.75rem); }
+  .qn-links { align-self: start; }
+  .qn-links a { font-size: clamp(1.75rem, 8.5vw, 2.4rem); padding: .3rem 0; }
+  .qn-side { gap: 1.25rem; }
+  .qn-cta { width: 100%; }
+  .qn-hide-sm { display: none; }
+}
+@media (max-width: 30rem) {
+  .qn-toggle { padding: 0 .85rem 0 1rem; }
+}
+
+/* ---------- Reduced motion: no slide, just a quick fade ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .qn-drawer, .qn-open .qn-drawer { transform: none; opacity: 0; transition: opacity .2s linear, visibility 0s linear .2s; }
+  .qn-open .qn-drawer { opacity: 1; transition: opacity .2s linear; }
+  .qn-links a, .qn-open .qn-links a, .qn-side, .qn-open .qn-side { transform: none; transition: color .2s ease, opacity .2s linear; transition-delay: 0s !important; }
+  .qn-ready .qn-push { transition: none; }
+  .qn-open .qn-push { transform: none; filter: none; }
+  .qn-open .qn-scrim { background: rgba(9, 19, 31, .6); }
+  .qn-drawer::after, .qn-open .qn-drawer::after { transition: none; }
+  .qn-toggle-label span, .qn-toggle-bars i { transition: none; }
+}

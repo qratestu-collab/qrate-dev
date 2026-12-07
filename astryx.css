@@ -1,0 +1,259 @@
+/* Qrate in a Meta / Astryx-like visual language.
+   Loaded last on every page. Same five brand colours (AGENTS.md), same content.
+   What changes: one sans family (Geist) at calm semibold weights, a smaller
+   geometric type scale, semantic tokens, rounded containers instead of rules,
+   flat pill buttons, quiet borders and low elevation, one easing curve. */
+:root {
+  /* Semantic colour tokens, mapped onto the brand palette */
+  --color-text-primary: #09131F;
+  --color-text-secondary: #4B5058;
+  --color-text-on-dark: #FAF7F5;
+  --color-text-on-dark-secondary: #c9ced6;
+  --color-background-canvas: #FAF7F5;
+  --color-background-surface: #FFFFFF;
+  --color-background-inverse: #09131F;
+  --color-background-inverse-raised: #101d2c;
+  --color-accent: #FF6B35;
+  --color-accent-secondary: #FEDC50;
+  --color-border: rgba(9, 19, 31, .09);
+  --color-border-strong: rgba(9, 19, 31, .16);
+  --color-border-on-dark: rgba(250, 247, 245, .12);
+
+  /* Radius: element (buttons, inputs, chips), container (cards, media), panel (big regions) */
+  --radius-element: 10px;
+  --radius-container: 16px;
+  --radius-panel: 28px;
+  --radius-full: 999px;
+
+  /* Elevation */
+  --shadow-low: 0 1px 2px rgba(9, 19, 31, .06), 0 1px 1px rgba(9, 19, 31, .04);
+  --shadow-med: 0 4px 16px -4px rgba(9, 19, 31, .12), 0 1px 3px rgba(9, 19, 31, .06);
+  --shadow-high: 0 24px 48px -16px rgba(9, 19, 31, .22);
+
+  /* Motion: one easing, two durations */
+  --ease-standard: cubic-bezier(.24, 1, .4, 1);
+  --duration-fast: 175ms;
+  --duration-medium: 410ms;
+
+  /* Spacing */
+  --spacing-1: .25rem; --spacing-2: .5rem; --spacing-3: .75rem; --spacing-4: 1rem;
+  --spacing-6: 1.5rem; --spacing-8: 2rem; --spacing-12: 3rem;
+  --space-section: clamp(4rem, 8vw, 7rem);
+  --panel-inset: clamp(.5rem, 1.4vw, 1.25rem);
+
+  /* Type: one family. The display face now resolves to Geist. */
+  --body: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: var(--body);
+  --font-display: var(--body);
+  --font-serif: var(--body);
+  --ease-out: var(--ease-standard);
+}
+.page-index { --display: var(--body); --font-display: var(--body); --font-serif: var(--body); --ease-out: var(--ease-standard); --space-section: clamp(4rem, 8vw, 7rem); }
+
+body.studio-page { background: var(--color-background-canvas); -webkit-font-smoothing: antialiased; }
+
+/* ---------- Type scale (geometric, semibold, calm tracking) ---------- */
+.hq-display,
+.studio-page:not(.page-index) main h1,
+.studio-page:not(.page-index) main .hq-close h2 {
+  font-family: var(--body); font-weight: 600;
+  font-size: clamp(2.5rem, 4.8vw, 4.5rem); line-height: 1.04; letter-spacing: -.035em;
+}
+.hq-h2,
+.studio-page:not(.page-index) main h2 {
+  font-family: var(--body); font-weight: 600;
+  font-size: clamp(1.9rem, 3.2vw, 3rem); line-height: 1.08; letter-spacing: -.03em;
+}
+.studio-page main h3,
+.studio-page main .rule-list dt,
+.studio-page main .scope-col h3,
+.studio-page main .services-featured h3 {
+  font-family: var(--body); font-weight: 600; letter-spacing: -.015em;
+}
+.studio-page:not(.page-index) main h3 { font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.2; }
+.studio-page main h1, .studio-page main h2 { font-optical-sizing: auto; }
+.hq-lede, .page-index .hq-who-copy p, .page-index .hq-story-copy p, .hq-work-head p,
+.hq-process-head p, .rule-head p, .work-section-head p, .about-story-copy p, .hq-close p,
+.studio-page:not(.page-index) main .hq-close p {
+  font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.6;
+}
+/* The accent word keeps Hope Yellow on dark; on light it becomes a soft highlight chip */
+.hq-light .hq-hl, .studio-page main .hq-light .hq-hl,
+.studio-page main .editorial-section:not(.hero-kraft) .hq-hl {
+  box-shadow: none; background: linear-gradient(transparent 58%, rgba(254, 220, 80, .7) 58%);
+  border-radius: 2px; padding-inline: .04em;
+}
+
+/* ---------- Buttons: flat pills, 44px, no glow ---------- */
+.hq-btn, .studio-page .qrate-project-link, .studio-page .starlight-intro .qrate-project-link {
+  min-height: 2.75rem; padding: .7rem 1.25rem; gap: .5rem;
+  border-radius: var(--radius-full); font: 600 .9375rem/1.2 var(--body); letter-spacing: -.005em;
+  box-shadow: none;
+  transition: background-color var(--duration-fast) var(--ease-standard), transform var(--duration-medium) var(--ease-standard);
+}
+.hq-btn-primary, .hq-btn-primary:hover { box-shadow: none; }
+.hq-btn-primary:hover { background: #ff7d4d; }
+.hq-btn-dark { box-shadow: none; }
+.hq-btn svg { width: 1rem; height: 1rem; }
+/* Secondary action: a quiet outlined pill instead of an underline */
+.hq-actions .hq-link {
+  min-height: 2.75rem; padding: 0 1.2rem; border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-strong); text-decoration: none; font-size: .9375rem;
+  transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
+}
+.hq-actions .hq-link:hover { background: rgba(9, 19, 31, .05); }
+.hq-actions .hq-link-light { border-color: var(--color-border-on-dark); }
+.hq-actions .hq-link-light:hover { background: rgba(250, 247, 245, .08); }
+/* Orange closing band: buttons must stand apart from the orange, at rest and on hover */
+.hq-close .hq-actions .hq-link, .hq-close .hq-actions .hq-link-ink { border: 2px solid var(--night); background: transparent; color: var(--night); font-weight: 600; text-decoration: none; }
+.hq-close .hq-actions .hq-link:hover, .hq-close .hq-actions .hq-link-ink:hover { background: var(--night); color: var(--white); border-color: var(--night); }
+.hq-close .hq-btn-dark:hover { background: var(--white); color: var(--night); }
+/* Inline text links: thinner, calmer underline */
+.hq-link, .qr-card a, .studio-page .editorial-link {
+  text-decoration-thickness: 1.5px; text-underline-offset: .35em; font-weight: 600;
+}
+/* Header CTA: flat pill */
+.nav-action-flip, .btn-flip, .btn-consultation-flip { border-radius: var(--radius-full) !important; box-shadow: none !important; }
+
+/* ---------- Focus: 2px ring, offset ---------- */
+.studio-page :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* ---------- Media: rounded containers ---------- */
+.hq-frame-image, .hq-film, .hq-story-photo, .qr-card-media, .about-film, .about-story-photo,
+.work-card-media, .work-hero-photos figure, .consent-photo, .hero-art .hero-single,
+.services-featured figure, .studio-page .school-projects .partner-image, .guide-checklist {
+  border-radius: var(--radius-container);
+}
+.hq-film, .about-film { box-shadow: var(--shadow-high); }
+.hq-thumb { border-radius: var(--radius-element); }
+
+/* Hero: drop the viewfinder brackets; the photograph sits in a plain rounded frame */
+.hq-corner { display: none; }
+.hq-frame { padding: 0; }
+.hq-sheet { padding-inline: 0; }
+@keyframes hq-open { from { clip-path: inset(6% 8% 6% 8% round 16px); transform: scale(1.04); } to { clip-path: inset(0 0 0 0 round 16px); transform: scale(1); } }
+.hq-frame figcaption, .hq-story-photo figcaption {
+  left: var(--spacing-4); bottom: var(--spacing-4);
+  background: rgba(9, 19, 31, .72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+
+/* ---------- Dark regions (not the hero) become inset rounded panels ---------- */
+main > .hq-dark:not(.hq-hero):not(.hero-kraft):not(.about-hero):not(.work-hero):not(.policy-hero):not(.guide-hero),
+main > .hq-close {
+  margin-inline: var(--panel-inset); border-radius: var(--radius-panel);
+}
+main > .hq-close { margin-block: var(--panel-inset); }
+.studio-page:not(.page-index) .hq-close .hq-wrap { width: min(calc(100% - 2 * clamp(1rem, 5vw, 4.5rem)), 79rem); }
+
+/* ---------- Cards on the light canvas ---------- */
+/* Process steps */
+.hq-process .hq-wrap { border-top: 0; }
+.hq-steps { gap: var(--spacing-4); }
+.hq-steps li {
+  padding: clamp(1.5rem, 2.4vw, 2rem); border: 1px solid var(--color-border); border-top: 1px solid var(--color-border);
+  border-radius: var(--radius-container); background: var(--color-background-surface); box-shadow: var(--shadow-low);
+}
+.hq-step-num {
+  display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: var(--radius-full);
+  background: rgba(255, 107, 53, .14); color: var(--color-text-primary);
+  font: 600 .9375rem/1 var(--body); letter-spacing: 0;
+}
+.hq-steps h3 { font: 600 1.25rem/1.25 var(--body); letter-spacing: -.015em; margin-top: 1.25rem !important; }
+.hq-steps p { font-size: 1rem; }
+
+/* Work gallery and work grid cards */
+.qr-card, .work-card { transition: transform var(--duration-medium) var(--ease-standard); }
+.qr-card h3, .studio-page:not(.page-index) main .work-card h3 {
+  font: 600 clamp(1.2rem, 1.5vw, 1.4rem)/1.25 var(--body); letter-spacing: -.015em;
+}
+.qr-card-copy, .work-card-copy { font-size: 1rem; }
+.qr-card-client, .work-card-client { font: 500 .8125rem/1.4 var(--body); color: var(--color-text-secondary); }
+.qr-card-media, .work-card-media { margin-bottom: 1rem; border: 1px solid var(--color-border); }
+.qr-card-media img, .work-card-media img { transition: transform var(--duration-medium) var(--ease-standard); }
+.qr-controls button { border-color: var(--color-border-strong); background: var(--color-background-surface); }
+
+/* Ruled lists become a single grouped card with hairline rows */
+.rule-list {
+  border: 1px solid var(--color-border); border-radius: var(--radius-container);
+  background: var(--color-background-surface); overflow: hidden; box-shadow: var(--shadow-low);
+}
+.rule-list > div { padding: clamp(1.1rem, 2vw, 1.5rem) clamp(1.25rem, 2.4vw, 2rem); border-top: 1px solid var(--color-border); }
+.rule-list > div:first-child { border-top: 0; }
+.rule-list dt { font: 600 clamp(1.1rem, 1.5vw, 1.3rem)/1.25 var(--body); letter-spacing: -.015em; }
+.rule-list dd { font-size: 1rem; }
+.rule-list-dark { background: var(--color-background-inverse-raised); border-color: var(--color-border-on-dark); box-shadow: none; }
+.rule-list-dark > div { border-color: var(--color-border-on-dark); }
+
+/* Plans columns */
+.scope-col {
+  border: 1px solid var(--color-border); border-radius: var(--radius-container);
+  background: var(--color-background-surface); padding: clamp(1.4rem, 2.4vw, 2rem); box-shadow: var(--shadow-low);
+}
+.scope-col h3 { font-size: clamp(1.25rem, 1.7vw, 1.5rem); }
+.scope-cols { gap: var(--spacing-4); }
+
+/* Guide steps */
+.guide-steps li {
+  padding: clamp(1.25rem, 2.2vw, 1.75rem); border: 1px solid var(--color-border); border-radius: var(--radius-container);
+  background: var(--color-background-surface);
+}
+.guide-steps { gap: var(--spacing-4); }
+
+/* Services featured pair */
+.services-featured { gap: var(--spacing-4); }
+.services-featured > * {
+  padding: var(--spacing-3) var(--spacing-3) var(--spacing-6); border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius-container) + 4px); background: var(--color-background-surface);
+}
+.services-featured > * > :not(figure) { margin-inline: var(--spacing-3); }
+.services-featured figure { border-radius: var(--radius-container); }
+.services-featured h3 { font-size: clamp(1.2rem, 1.6vw, 1.4rem); }
+
+/* About: team cards and client strip */
+.page-about .qrate-team-card { border-color: var(--color-border); border-radius: var(--radius-container); background: var(--color-background-surface); box-shadow: var(--shadow-low); overflow: hidden; }
+.page-about .qrate-team-card[open] { border-color: var(--color-accent); box-shadow: var(--shadow-med); }
+.about-clients, .hq-clients { border-top-color: var(--color-border); }
+.hq-clients { border-top-color: var(--color-border-on-dark); }
+
+/* Privacy: sections as hairline rows; callouts as surfaces */
+.policy-section { border-top-color: var(--color-border); }
+.policy-callout { padding: var(--spacing-6); border: 1px solid var(--color-border); border-radius: var(--radius-container); background: var(--color-background-surface); }
+.policy-note { border-radius: var(--radius-element); }
+.policy-table thead th { border-bottom: 1px solid var(--color-border-strong); }
+.policy-table :is(th, td) { border-bottom-color: var(--color-border); }
+
+/* Case study */
+.case-gallery article { border-top-color: var(--color-border); }
+
+/* Work filters and map toggle: chips */
+.work-filters a { min-height: 2.5rem; font-size: .875rem; border-color: var(--color-border-on-dark); }
+.map-toggle summary { border-radius: var(--radius-full); }
+
+/* ---------- Header: frosted bar on scroll ---------- */
+.header-dynamic.scrolled, .header-dynamic.is-scrolled {
+  -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px);
+}
+
+
+/* ---------- Cookie notice: surface card with low elevation ---------- */
+.cookie-banner { border-radius: var(--radius-container); border-color: var(--color-border); box-shadow: var(--shadow-high); background: var(--color-background-surface); }
+.cookie-banner .cookie-btn-accept { min-height: 2.5rem; font-size: .875rem; }
+.cookie-banner .cookie-btn-accept:hover { background: #ff7d4d; color: var(--color-text-primary); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .hq-display,
+  .studio-page:not(.page-index) main h1,
+  .studio-page:not(.page-index) main .hq-close h2 { font-size: clamp(2.2rem, 9.5vw, 2.75rem); letter-spacing: -.03em; }
+  .hq-h2, .studio-page:not(.page-index) main h2 { font-size: clamp(1.75rem, 7.5vw, 2.15rem); }
+  :root { --radius-panel: 22px; }
+  .hq-steps { gap: var(--spacing-3); }
+  .cookie-banner { border-radius: var(--radius-container) var(--radius-container) 0 0; }
+}
+
+@media (hover: hover) {
+  .qr-card:hover .qr-card-media img, .work-card:hover .work-card-media img { transform: scale(1.02); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hq-btn, .hq-actions .hq-link, .qr-card, .work-card, .qr-card-media img, .work-card-media img { transition: none; }
+}

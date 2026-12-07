@@ -44,13 +44,11 @@
   <meta name="twitter:title" content="Selected work | Qrate"/>
   <meta name="twitter:description" content="See films, campaigns and design by Qrate for schools, nonprofits and businesses."/>
   <meta name="twitter:image" content="https://www.qrate.rw/photos/hope-haven-hero-1.jpg"/>
-
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&amp;family=Space+Grotesk:wght@400;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css?v=ddd8e52959"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css?v=r4"/>
   <link rel="stylesheet" href="ui/layout.css?v=72b7a96a9b">
-  <link rel="stylesheet" href="studio.css?v=48482309c324">
+  <link rel="stylesheet" href="studio.css?v=r4">
+  <link rel="stylesheet" href="site.css?v=r4">
 
   <!-- Schema.org Case Study / CollectionPage -->
   <script type="application/ld+json">
@@ -62,8 +60,12 @@
   "description": "See films, campaigns and design by Qrate for schools, nonprofits and businesses."
 }
   </script>
+  <link rel="stylesheet" href="/astryx.css?v=a1">
+<link rel="stylesheet" href="/ds.css?v=ds3">
+<link rel="stylesheet" href="/nav.css?v=n1">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("m-pre");setTimeout(function(){document.documentElement.classList.remove("m-pre")},2500)}</script>
 </head>
-<body class="studio-page page-work bg-background text-on-surface font-body-base antialiased min-h-screen flex flex-col pt-20">
+<body class="studio-page ds-page page-work bg-background text-on-surface font-body-base antialiased min-h-screen flex flex-col pt-20">
   <a class="skip-content" href="#main-content">Skip to content</a>
   <div id="progress"></div>
 
@@ -104,9 +106,7 @@
           </div>
           <div class="flip-slide flip-hover">
             <span class="flip-label">Start a project</span>
-            <svg class="w-3.5 h-3.5 text-[#1a140b]" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2l2.4 7.2h7.6l-6.1 4.5 2.3 7.3-6.2-4.6-6.2 4.6 2.3-7.3-6.1-4.5h7.6z"/>
-            </svg>
+            <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </div>
         </div>
       </a>
@@ -122,7 +122,7 @@
     <a class="nav-link" href="/">Home</a>
     <a class="nav-link active" aria-current="page" href="/work">Work</a>
     <a class="nav-link" href="/services">Services</a>
-    <a class="nav-link text-rust font-semibold" href="/education/">Education</a>
+    <a class="nav-link" href="/education/">Education</a>
     <a class="nav-link" href="/about">About</a>
     <a class="nav-link" href="/philosophy">How we work</a>
     <a class="nav-link" href="/plans">Plans</a>
@@ -135,135 +135,149 @@
         </div>
         <div class="flip-slide flip-hover">
           <span class="flip-label">Start a project</span>
-          <svg class="w-4 h-4 text-[#1a140b]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2h7.6l-6.1 4.5 2.3 7.3-6.2-4.6-6.2 4.6 2.3-7.3-6.1-4.5h7.6z"/></svg>
+          <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </div>
       </div>
     </a>
   </div>
 
   <main id="main-content" tabindex="-1" class="flex-grow -mt-20">
-<section class="hero-kraft editorial-hero">
-      <div class="editorial-wrap editorial-hero-grid hero-with-art">
-        <div>
-          <h1>Selected work</h1>
-          <p>Brand identities, publications, films and campaigns for schools, nonprofits and businesses.</p>
-          <nav class="editorial-links" aria-label="Work categories">
-            <a class="editorial-link" href="#brand-design">Brand identity and design</a>
-            <a class="editorial-link" href="#selected-work">Film and publications</a>
-            <a class="editorial-link" href="#campaigns">Campaigns and social content</a>
-          </nav>
-        </div>
-        <div class="hero-art">
-          <div class="portrait-pair">
-            <figure class="photo-frame">
-              <img src="photos/hope-haven-hero-2.webp" alt="A student at Hope Haven shares a letter." loading="eager" decoding="async">
-            </figure>
-            <figure class="photo-frame">
-              <img src="photos/bts-6.webp" alt="A graduate poses for a portrait." loading="eager" decoding="async">
-            </figure>
+    <section class="hero-kraft ds-hero" aria-labelledby="work-title">
+      <div class="ds-wrap">
+        <div class="ds-hero-top">
+          <div class="ds-hero-copy">
+            <span class="ds-eyebrow">Work</span>
+            <h1 id="work-title" class="ds-display">Selected <span class="hq-hl">work</span></h1>
+          </div>
+          <div class="ds-hero-side">
+            <p class="ds-lede">Brand identities, publications, films and campaigns for schools, nonprofits and businesses.</p>
+            <nav class="ds-actions" aria-label="Work categories">
+              <a class="ds-btn ds-btn--ghost" href="#brand-design">Brand and design</a>
+              <a class="ds-btn ds-btn--ghost" href="#selected-work">Film and publications</a>
+              <a class="ds-btn ds-btn--ghost" href="#campaigns">Campaigns</a>
+            </nav>
           </div>
         </div>
+        <figure class="ds-hero-media">
+          <img src="photos/hero-5.webp" alt="Young women in matching T-shirts pose together for a portrait." width="1920" height="1280" decoding="async" fetchpriority="high" style="object-position:50% 35%">
+          <figcaption class="ds-caption">Campaign portraits, Kigali</figcaption>
+        </figure>
       </div>
     </section>
-    <section class="editorial-section" id="brand-design" aria-labelledby="design-title">
-      <div class="editorial-wrap">
-        <h2 id="design-title">Brand identity and design</h2>
-        <div class="work-design-projects">
-          <a class="work-design-sample" href="/starlight-africa" aria-label="View the Starlight Africa brand identity case study">
-            <img src="assets/starlight/pages/08.webp" width="1600" height="1227" alt="Starlight Africa’s logo on light, turquoise and dark backgrounds." loading="lazy" decoding="async">
-          </a>
-          <div class="qrate-work-index">
-            <article id="starlight">
-              <h3>Starlight Africa</h3>
+
+    <section class="ds-section" id="brand-design" aria-labelledby="design-title">
+      <div class="ds-wrap">
+        <div class="ds-head">
+          <h2 id="design-title" class="ds-h2">Brand identity and design</h2>
+          <p class="ds-body">Identities and presentations that hold together across print and screen.</p>
+        </div>
+        <div class="ds-cards ds-cards--2">
+          <article class="ds-card" id="starlight">
+            <figure class="ds-media"><img src="assets/starlight/pages/08.webp" alt="Starlight Africa’s logo on light, turquoise and dark backgrounds." width="1600" height="1227" loading="lazy" decoding="async"></figure>
+            <div class="ds-card-body">
+              <span class="ds-tag">Starlight Africa · Brand identity</span>
+              <h3 class="ds-h3">A new look for Starlight Africa</h3>
               <p>Four figures form the star in Starlight Africa’s logo. The brand guide shows how the mark, colours and type work together on banners, stationery and clothing.</p>
-              <div class="editorial-links">
-                <a class="editorial-link" href="/starlight-africa">View the brand identity case study</a>
-                <a class="editorial-link" href="/starlight-africa#brand-guide">Browse the brand guide</a>
-              </div>
-            </article>
-            <article id="soma-salama">
-              <p class="qrate-work-type">Presentation design</p>
-              <h3>Soma Salama</h3>
+              <div class="ds-links"><a class="ds-link" href="/starlight-africa">View the brand identity case study</a><a class="ds-link" href="/starlight-africa#brand-guide">Browse the brand guide</a></div>
+            </div>
+          </article>
+          <article class="ds-card" id="soma-salama">
+            <figure class="ds-media ds-media--logo"><img src="logos/soma-salama-on-white.svg" alt="Soma Salama logo" loading="lazy" decoding="async"></figure>
+            <div class="ds-card-body">
+              <span class="ds-tag">Soma Salama · Presentation design</span>
+              <h3 class="ds-h3">Programme plans for 2027</h3>
               <p>Presentation design for Soma Salama’s 2027 programme plans.</p>
-            </article>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="selected-work" aria-labelledby="film-title">
+      <div class="ds-wrap">
+        <div class="ds-head">
+          <h2 id="film-title" class="ds-h2">Film and publications</h2>
+          <p class="ds-body">Documentaries, school films and printed records for families and supporters.</p>
+        </div>
+        <div class="ds-cards ds-cards--2">
+          <article class="ds-card ds-card--lead" id="hope-haven">
+            <figure class="ds-media"><img src="photos/hope-haven-graduation-film.webp" alt="A still from Hope Haven’s graduation documentary." width="900" height="506" loading="lazy" decoding="async"></figure>
+            <div class="ds-card-body">
+              <span class="ds-tag">Hope Haven Rwanda · Film, photography and print</span>
+              <h3 class="ds-h3">Graduation on film and in print</h3>
+              <p>A graduation documentary, student portraits and a magazine for the school. Our Rwanda crew also recorded interviews and footage for Hope Haven’s US team.</p>
+              <div class="ds-links"><a class="ds-link" href="/case-study">Read the Hope Haven case study</a><a class="ds-link" href="https://www.youtube.com/watch?v=9lcjePonj7o">Watch the graduation documentary</a><a class="ds-link" href="https://heyzine.com/flip-book/5e792f1985.html#page/2">Open the Hope Haven magazine</a><a class="ds-link" href="https://www.youtube.com/watch?v=gngeV3EqVh4">Watch Flora’s Story</a></div>
+            </div>
+          </article>
+          <article class="ds-card" id="ntare">
+            <figure class="ds-media"><img src="photos/ntare-stem-film.webp" alt="Students in a STEM classroom at Ntare Louisenlund School, from the school’s film." width="1000" height="563" loading="lazy" decoding="async"></figure>
+            <div class="ds-card-body">
+              <span class="ds-tag">Ntare Louisenlund School · Film</span>
+              <h3 class="ds-h3">Inside a STEM classroom</h3>
+              <p>A documentary following students and teachers through the STEM facilities at the boarding school in Bugesera.</p>
+              <div class="ds-links"><a class="ds-link" href="https://www.youtube.com/watch?v=dKBs8pl5pFM">Watch the STEM film</a></div>
+            </div>
+          </article>
+          <article class="ds-card" id="shine-on-rwanda">
+            <figure class="ds-media ds-media--logo"><img src="logos/shine-on-on-white.svg" alt="Shine On Rwanda logo" loading="lazy" decoding="async"></figure>
+            <div class="ds-card-body">
+              <span class="ds-tag">Let There Be Light International · Documentary</span>
+              <h3 class="ds-h3">Shine On Rwanda</h3>
+              <p>A short documentary about how families in Rwanda use solar lighting at home.</p>
+              <div class="ds-links"><a class="ds-link" href="https://www.youtube.com/watch?v=pVxM2QJ_dHY">Watch the mini-documentary</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="campaigns" aria-labelledby="more-work-title">
+      <div class="ds-wrap">
+        <div class="ds-head">
+          <h2 id="more-work-title" class="ds-h2">Campaigns and social content</h2>
+          <p class="ds-body">Appeals and social content that ask people to do one thing.</p>
+        </div>
+        <div class="ds-cards">
+          <article class="ds-card" id="idebate">
+            <figure class="ds-media"><img src="photos/home/idebate-young-speaker-800.webp" alt="A student stands and speaks while her classmates listen." width="800" height="533" loading="lazy" decoding="async"></figure>
+            <div class="ds-card-body">
+              <span class="ds-tag">iDebate Rwanda · Campaign communications</span>
+              <h3 class="ds-h3">Give a student a place at camp</h3>
+              <p>Campaign communications for Dreamers Academy and iDebate’s fundraising work.</p>
+              <div class="ds-links"><a class="ds-link" href="https://www.every.org/idebate-global-exchange-inc/f/help-more-young-people">View iDebate’s fundraising campaign</a></div>
+            </div>
+          </article>
+          <article class="ds-card" id="new-vision">
+            <figure class="ds-media ds-media--logo"><img src="logos/new-vision.svg" alt="New Vision Veterinary Hospital logo" loading="lazy" decoding="async"></figure>
+            <div class="ds-card-body">
+              <span class="ds-tag">New Vision Veterinary Hospital · Campaign design</span>
+              <h3 class="ds-h3">Pet care, explained</h3>
+              <p>Campaign design and short-form content for veterinary services and preventive pet care.</p>
+            </div>
+          </article>
+          <article class="ds-card" id="micon">
+            <figure class="ds-media ds-media--logo"><img src="logos/micon-real-line.svg" alt="Micon Real Line logo" loading="lazy" decoding="async"></figure>
+            <div class="ds-card-body">
+              <span class="ds-tag">Micon · Social content</span>
+              <h3 class="ds-h3">Social media on location</h3>
+              <p>Social media planning and on-location video production.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="hq-close" aria-labelledby="close-title">
+      <div class="hq-wrap hq-close-grid">
+        <h2 id="close-title" class="hq-display">What are you working on?</h2>
+        <div class="hq-close-copy">
+          <p>Tell us what you need to make, who it’s for and when you need it.</p>
+          <div class="hq-actions">
+            <a class="hq-btn hq-btn-dark" href="/contact">Start a project
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a class="hq-link hq-link-ink" href="https://calendly.com/qrate-stu/30min" target="_blank" rel="noopener noreferrer">Book a call</a>
           </div>
-        </div>
-      </div>
-    </section>
-    <section class="editorial-section editorial-tint" id="selected-work" aria-labelledby="film-title">
-      <div class="editorial-wrap">
-        <h2 id="film-title">Film and publications</h2>
-        <div class="portfolio-projects">
-          <article id="hope-haven">
-            <figure class="editorial-photo">
-              <a class="project-cover" href="/case-study" aria-label="Open Hope Haven Rwanda">
-                <img src="photos/hope-haven-hero-1.webp" alt="A woman holds a young student on a path at Hope Haven." loading="lazy" decoding="async">
-              </a>
-            </figure>
-            <h3>Hope Haven Rwanda</h3>
-            <p>A graduation documentary, student portraits and a magazine for the school. Our Rwanda crew also recorded interviews and footage for Hope Haven’s US team.</p>
-            <div class="editorial-links">
-              <a class="editorial-link" href="/case-study">Read the Hope Haven case study</a>
-              <a class="editorial-link" href="https://www.youtube.com/watch?v=9lcjePonj7o">Watch the graduation documentary</a>
-              <a class="editorial-link" href="https://heyzine.com/flip-book/5e792f1985.html#page/2">Open the Hope Haven magazine</a>
-              <a class="editorial-link" href="https://www.youtube.com/watch?v=gngeV3EqVh4">Watch Flora’s Story</a>
-            </div>
-          </article>
-          <article id="ntare">
-            <figure class="editorial-photo">
-              <a class="project-cover" href="https://www.youtube.com/watch?v=dKBs8pl5pFM" aria-label="Open the Ntare STEM film">
-                <img src="photos/ntare-stem-film.webp" alt="Students in a STEM classroom at Ntare Louisenlund School, from the school’s film." loading="lazy" decoding="async">
-              </a>
-            </figure>
-            <h3>Ntare Louisenlund School</h3>
-            <p>A documentary following students and teachers through the STEM facilities at the boarding school in Bugesera.</p>
-            <div class="editorial-links">
-              <a class="editorial-link" href="https://www.youtube.com/watch?v=dKBs8pl5pFM">Watch Experience STEM Learning &amp; Innovation at NLS Rwanda</a>
-            </div>
-          </article>
-        </div>
-        <div class="qrate-work-index">
-          <article id="shine-on-rwanda">
-            <p class="qrate-work-type">Documentary film</p>
-            <h3>Shine On Rwanda</h3>
-            <p>A short documentary for Let There Be Light International about how families in Rwanda use solar lighting at home.</p>
-            <div class="editorial-links"><a class="editorial-link" href="https://www.youtube.com/watch?v=pVxM2QJ_dHY">Watch the mini-documentary</a></div>
-          </article>
-        </div>
-      </div>
-    </section>
-    <section class="editorial-section" id="campaigns" aria-labelledby="more-work-title">
-      <div class="editorial-wrap">
-        <h2 id="more-work-title">Campaigns and social content</h2>
-        <div class="qrate-work-index">
-          <article id="idebate">
-            <p class="qrate-work-type">Campaign communications</p>
-            <h3>iDebate Rwanda</h3>
-            <p>Campaign communications for Dreamers Academy and iDebate’s fundraising work.</p>
-            <div class="editorial-links"><a class="editorial-link" href="https://www.every.org/idebate-global-exchange-inc/f/help-more-young-people">View iDebate’s fundraising campaign</a></div>
-          </article>
-          <article id="new-vision">
-            <p class="qrate-work-type">Pet-care communications</p>
-            <h3>New Vision Veterinary Hospital</h3>
-            <p>Campaign design and short-form content for veterinary services and preventive pet care.</p>
-            
-          </article>
-          <article id="micon">
-            <p class="qrate-work-type">Social content</p>
-            <h3>Micon</h3>
-            <p>Social media planning and on-location video production.</p>
-            
-          </article>
-        </div>
-      </div>
-    </section>
-    <section class="editorial-section editorial-cta">
-      <div class="editorial-wrap">
-        <span class="closing-mark" aria-hidden="true"></span>
-        <h2>What are you working on?</h2>
-        <p>Tell us what you need to make, who it’s for and when you need it.</p>
-        <div class="editorial-links">
-          <a class="editorial-link" href="/contact">Start a project</a>
         </div>
       </div>
     </section>
@@ -274,37 +288,6 @@
     class="cookie-banner [--shadow:rgba(60,64,67,0.3)_0_1px_2px_0,rgba(60,64,67,0.15)_0_2px_6px_2px] w-4/5 h-auto rounded-2xl bg-white [box-shadow:var(--shadow)] max-w-[300px]"
     role="dialog" aria-modal="true" aria-label="Cookie &amp; Privacy Consent">
     <div class="cookie-banner-inner flex flex-col items-center justify-between pt-9 px-6 pb-6 relative">
-      <span class="cookie-banner-icon relative mx-auto -mt-16 mb-6" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" height="46" width="65" viewBox="0 0 65 46">
-          <path stroke="#09131f" fill="#FFB088"
-            d="M49.157 15.69L44.58.655l-12.422 1.96L21.044.654l-8.499 2.615-6.538 5.23-4.576 9.153v11.114l4.576 8.5 7.846 5.23 10.46 1.96 7.845-2.614 9.153 2.615 11.768-2.615 7.846-7.846 1.96-5.884.655-7.191-7.846-1.308-6.537-3.922z">
-          </path>
-          <path fill="#FF6B35"
-            d="M32.286 3.749c-6.94 3.65-11.69 11.053-11.69 19.591 0 8.137 4.313 15.242 10.724 19.052a20.513 20.513 0 01-8.723 1.937c-11.598 0-21-9.626-21-21.5 0-11.875 9.402-21.5 21-21.5 3.495 0 6.79.874 9.689 2.42z"
-            clip-rule="evenodd" fill-rule="evenodd"></path>
-          <path fill="#09131f"
-            d="M64.472 20.305a.954.954 0 00-1.172-.824 4.508 4.508 0 01-3.958-.934.953.953 0 00-1.076-.11c-.46.252-.977.383-1.502.382a3.154 3.154 0 01-2.97-2.11.954.954 0 00-.833-.634 4.54 4.54 0 01-4.205-4.507c.002-.23.022-.46.06-.687a.952.952 0 00-.213-.767 3.497 3.497 0 01-.614-3.5.953.953 0 00-.382-1.138 3.522 3.522 0 01-1.5-3.992.951.951 0 00-.762-1.227A22.611 22.611 0 0032.3 2.16 22.41 22.41 0 0022.657.001a22.654 22.654 0 109.648 43.15 22.644 22.644 0 0032.167-22.847zM22.657 43.4a20.746 20.746 0 110-41.493c2.566-.004 5.11.473 7.501 1.407a22.64 22.64 0 00.003 38.682 20.6 20.6 0 01-7.504 1.404zm19.286 0a20.746 20.746 0 112.131-41.384 5.417 5.417 0 001.918 4.635 5.346 5.346 0 00-.133 1.182A5.441 5.441 0 0046.879 11a5.804 5.804 0 00-.028.568 6.456 6.456 0 005.38 6.345 5.053 5.053 0 006.378 2.472 6.412 6.412 0 004.05 1.12 20.768 20.768 0 01-20.716 21.897z">
-          </path>
-          <path fill="#09131f"
-            d="M54.962 34.3a17.719 17.719 0 01-2.602 2.378.954.954 0 001.14 1.53 19.637 19.637 0 002.884-2.634.955.955 0 00-1.422-1.274z">
-          </path>
-          <path stroke-width="1.8" stroke="#09131f" fill="#D94E1F"
-            d="M44.5 32.829c-.512 0-1.574.215-2 .5-.426.284-.342.263-.537.736a2.59 2.59 0 104.98.99c0-.686-.458-1.241-.943-1.726-.485-.486-.814-.5-1.5-.5zm-30.916-2.5c-.296 0-.912.134-1.159.311-.246.177-.197.164-.31.459a1.725 1.725 0 00-.086.932c.058.312.2.6.41.825.21.226.477.38.768.442.291.062.593.03.867-.092s.508-.329.673-.594a1.7 1.7 0 00.253-.896c0-.428-.266-.774-.547-1.076-.281-.302-.471-.31-.869-.311zm17.805-11.375c-.143-.492-.647-1.451-1.04-1.78-.392-.33-.348-.255-.857-.31a2.588 2.588 0 10.441 5.06c.66-.194 1.064-.788 1.395-1.39.33-.601.252-.92.06-1.58zm-22 2c-.143-.492-.647-1.451-1.04-1.78-.391-.33-.347-.255-.856-.31a2.589 2.589 0 10.44 5.06c.66-.194 1.064-.788 1.395-1.39.33-.601.252-.92.06-1.58zM38.112 7.329c-.395 0-1.216.179-1.545.415-.328.236-.263.218-.415.611-.151.393-.19.826-.114 1.243.078.417.268.8.548 1.1.28.301.636.506 1.024.59.388.082.79.04 1.155-.123.366-.163.678-.438.898-.792.22-.354.337-.77.337-1.195 0-.57-.354-1.031-.73-1.434-.374-.403-.628-.415-1.158-.415zm-19.123.703c.023-.296-.062-.92-.219-1.18-.157-.26-.148-.21-.432-.347a1.726 1.726 0 00-.922-.159 1.654 1.654 0 00-.856.344 1.471 1.471 0 00-.501.73c-.085.285-.077.589.023.872.1.282.287.532.538.718a1.7 1.7 0 00.873.323c.427.033.793-.204 1.116-.46.324-.256.347-.445.38-.841z">
-          </path>
-          <path fill="#09131f"
-            d="M15.027 15.605a.954.954 0 00-1.553 1.108l1.332 1.863a.955.955 0 001.705-.77.955.955 0 00-.153-.34l-1.331-1.861z">
-          </path>
-          <path fill="#09131f"
-            d="M43.31 23.21a.954.954 0 101.553-1.11l-1.266-1.772a.954.954 0 10-1.552 1.11l1.266 1.772z">
-          </path>
-          <path fill="#09131f"
-            d="M19.672 35.374a.954.954 0 00-.954.953v2.363a.954.954 0 001.907 0v-2.362a.954.954 0 00-.953-.954z">
-          </path>
-          <path fill="#09131f"
-            d="M33.129 29.18l-2.803 1.065a.953.953 0 00-.053 1.764.957.957 0 00.73.022l2.803-1.065a.953.953 0 00-.677-1.783v-.003zm24.373-3.628l-2.167.823a.956.956 0 00-.054 1.764.954.954 0 00.73.021l2.169-.823a.954.954 0 10-.678-1.784v-.001z">
-          </path>
-        </svg>
-      </span>
 
       <h5 class="cookie-banner-heading text-sm font-semibold mb-2 text-left mr-auto text-primary-fixed">
         Your privacy is important to us
@@ -331,56 +314,61 @@
   </div>
 
   <!-- Institutional Footer -->
-  <footer class="institutional-footer">
+  <footer class="institutional-footer site-footer">
     <div class="grid-container grid grid-cols-1 md:grid-cols-4 gap-12">
       <div>
         <a class="inline-block mb-3" href="/" aria-label="Qrate home">
-          <img src="photos/ui%20and%20brand/Qrate%20Logo%20Png%20Orange%20icon%20Vs%20White%20Wordmark%20Color.svg" alt="Qrate logo" class="h-7 w-auto" />
+          <img src="/photos/ui%20and%20brand/Qrate%20Logo%20Png%20Orange%20icon%20Vs%20White%20Wordmark%20Color.svg" alt="Qrate logo" class="h-7 w-auto" />
         </a>
-        <p class="body-base text-on-surface-variant text-sm leading-relaxed">
-          Film, design and communications for mission-driven organisations.
-        </p>
+        <p class="body-base text-on-surface-variant text-sm leading-relaxed">Film, design and communications for mission-driven organisations.</p>
       </div>
       <div>
-        <h4 class="label-sm text-primary-fixed font-semibold mb-4 text-xs font-mono uppercase tracking-wider">Navigation</h4>
+        <h4>Navigation</h4>
         <ul class="space-y-2.5 body-base text-on-surface-variant text-sm">
-          <li><a class="hover:text-rust transition-colors" href="/work">Work</a></li>
-          <li><a class="hover:text-rust transition-colors" href="/services">Services</a></li>
-          <li><a class="hover:text-rust transition-colors font-semibold text-rust" href="/education/">Education</a></li>
-          <li><a class="hover:text-rust transition-colors" href="/about">About</a></li>
-          <li><a class="hover:text-rust transition-colors" href="/philosophy">How we work</a></li>
-          <li><a class="hover:text-rust transition-colors" href="/plans">Plans</a></li>
-          <li><a class="hover:text-rust transition-colors" href="/resources">Resources</a></li>
+          <li><a href="/work">Work</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/education/">Education</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/philosophy">How we work</a></li>
+          <li><a href="/plans">Plans</a></li>
+          <li><a href="/resources">Resources</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="label-sm text-primary-fixed font-semibold mb-4 text-xs font-mono uppercase tracking-wider">Contact</h4>
+        <h4>Contact</h4>
         <ul class="space-y-2.5 body-base text-on-surface-variant text-sm">
-          <li><a class="hover:text-rust transition-colors" href="/contact">Contact</a></li>
-          <li><a class="hover:text-rust transition-colors" href="mailto:comms@qrate.rw">comms@qrate.rw</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="mailto:comms@qrate.rw">comms@qrate.rw</a></li>
           <li><span>Kigali, Rwanda</span></li>
         </ul>
       </div>
       <div>
-        <h4 class="label-sm text-primary-fixed font-semibold mb-4 text-xs font-mono uppercase tracking-wider">Connect</h4>
+        <h4>Connect</h4>
         <ul class="space-y-2.5 body-base text-on-surface-variant text-sm">
-          <li><a class="hover:text-rust transition-colors" href="https://calendly.com/qrate-stu/30min" target="_blank" rel="noopener noreferrer">Book a call</a></li>
+          <li><a href="https://calendly.com/qrate-stu/30min" target="_blank" rel="noopener noreferrer">Book a call</a></li>
+          <li><a href="https://www.instagram.com/qrate_comms/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/company/qrate-rw/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@qratestu" target="_blank" rel="noopener noreferrer">YouTube</a></li>
         </ul>
       </div>
     </div>
 
-    <!-- Institutional Legal Bar -->
-    <div class="grid-container border-t border-outline-variant/30 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant">
+    <div class="grid-container site-legal border-t border-outline-variant/30 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant">
       <p>© 2026 Qrate Creative Communications. All rights reserved.</p>
       <div class="flex items-center gap-6">
-        <a class="hover:text-rust transition-colors" href="/privacy">Privacy &amp; Data Protection</a>
-        <a class="hover:text-rust transition-colors" href="/privacy#cookies">Cookie Policy</a>
-        <button class="open-cookie-settings hover:text-rust transition-colors cursor-pointer bg-transparent border-0 p-0 text-xs text-on-surface-variant font-inherit">Cookie Settings</button>
+        <a href="/privacy">Privacy &amp; Data Protection</a>
+        <a href="/privacy#cookies">Cookie Policy</a>
+        <button class="open-cookie-settings cursor-pointer bg-transparent border-0 p-0 text-xs text-on-surface-variant font-inherit" type="button">Cookie Settings</button>
       </div>
     </div>
   </footer>
 
-  <script src="script.js?v=8213eaafa0c7"></script>
+  <script src="script.js?v=r4"></script>
+  <script src="/nav.js?v=n1" defer></script>
+<script defer src="/vendor/gsap.min.js?v=3.15.1"></script>
+<script defer src="/vendor/ScrollTrigger.min.js?v=3.15.1"></script>
+<script defer src="/vendor/lenis.min.js?v=1.3.30"></script>
+<script defer src="/motion.js?v=ds5"></script>
 </body>
 </html>
 

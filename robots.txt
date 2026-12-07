@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+# The starter workbook is handed out after the sign-up form on /resources
+Disallow: /downloads/
 
 # Sitemap
 Sitemap: https://www.qrate.rw/sitemap.xml
