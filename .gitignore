@@ -1,5 +1,6 @@
 # Agent and System Configs
 .agents/
+.claude/
 .gemini/
 ui-ux-pro-max-skill-main/
 

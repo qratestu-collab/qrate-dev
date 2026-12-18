@@ -53,6 +53,7 @@
   <link rel="stylesheet" href="/astryx.css?v=a1">
 <link rel="stylesheet" href="/ds.css?v=ds3">
 <link rel="stylesheet" href="/nav.css?v=n1">
+<link rel="stylesheet" href="contact-journey.css?v=1">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("m-pre");setTimeout(function(){document.documentElement.classList.remove("m-pre")},2500)}</script>
 </head>
 <body class="studio-page page-contact bg-background text-on-surface font-body-base antialiased min-h-screen flex flex-col pt-20">
@@ -150,10 +151,30 @@
         <div>
           <h2>Project enquiry</h2>
           <noscript><p>Email <a href="mailto:comms@qrate.rw">comms@qrate.rw</a> to send an enquiry with JavaScript turned off.</p></noscript>
-          <form method="post" data-contact-form class="space-y-6" novalidate>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label for="name">Your name (required)</label>
+          <form method="post" data-journey-form class="journey" novalidate>
+            <div class="journey-progress" aria-hidden="true"><span class="journey-progress-fill" data-journey-fill></span></div>
+            <p class="journey-count" data-journey-count aria-live="polite">Question 1 of 5</p>
+
+            <div class="journey-track">
+
+              <div class="journey-step" data-step="service" role="group" aria-labelledby="jq-service">
+                <h3 class="journey-q" id="jq-service">What do you need to make?</h3>
+                <p class="journey-hint">Tap one — you can change your mind later.</p>
+                <div class="journey-options">
+                  <button type="button" class="journey-option" data-value="Film or photography">Film or photography</button>
+                  <button type="button" class="journey-option" data-value="Brand or design">Brand or design</button>
+                  <button type="button" class="journey-option" data-value="Campaign or social">Campaign or social</button>
+                  <button type="button" class="journey-option" data-value="Report or publication">Report or publication</button>
+                  <button type="button" class="journey-option" data-value="Website or landing page">Website or landing page</button>
+                  <button type="button" class="journey-option" data-value="Ongoing support">Ongoing support</button>
+                  <button type="button" class="journey-option" data-value="School communications">School communications</button>
+                  <button type="button" class="journey-option" data-value="Not sure yet">Not sure yet</button>
+                </div>
+              </div>
+
+              <div class="journey-step" data-step="message" role="group" aria-labelledby="jq-message" hidden>
+                <h3 class="journey-q" id="jq-message">Tell us about the project.</h3>
+                <p class="journey-hint">What are you making, who needs to see it, and is there a deadline?</p>
                 <div class="halo-input-shell" data-slot="halo-input-shell">
                   <div class="halo-input-underglow" aria-hidden="true">
                     <div class="halo-input-ambient">
@@ -167,13 +188,14 @@
                   </div>
                   <div class="halo-input-surface">
                     <div class="halo-input-content">
-                      <input class="input-field halo-input-control" id="name" name="name" placeholder="Enter your name" autocomplete="name" type="text" required/>
+                      <textarea class="input-field halo-input-control resize-y min-h-[120px]" id="j-message" name="message" rows="5" placeholder="A short film about our literacy programme, for donors, ready by March…" aria-labelledby="jq-message" required></textarea>
                     </div>
                   </div>
                 </div>
               </div>
-              <div>
-                <label for="org">Organisation</label>
+
+              <div class="journey-step" data-step="name" role="group" aria-labelledby="jq-name" hidden>
+                <h3 class="journey-q" id="jq-name">What’s your name?</h3>
                 <div class="halo-input-shell" data-slot="halo-input-shell">
                   <div class="halo-input-underglow" aria-hidden="true">
                     <div class="halo-input-ambient">
@@ -187,100 +209,69 @@
                   </div>
                   <div class="halo-input-surface">
                     <div class="halo-input-content">
-                      <input class="input-field halo-input-control" id="org" name="organization" placeholder="Enter your organisation’s name" autocomplete="organization" type="text"/>
+                      <input class="input-field halo-input-control" id="j-name" name="name" placeholder="Enter your name" autocomplete="name" type="text" aria-labelledby="jq-name" required/>
                     </div>
                   </div>
                 </div>
               </div>
+
+              <div class="journey-step" data-step="org" role="group" aria-labelledby="jq-org" hidden>
+                <h3 class="journey-q" id="jq-org">And your organisation? <span class="journey-optional">Optional</span></h3>
+                <div class="halo-input-shell" data-slot="halo-input-shell">
+                  <div class="halo-input-underglow" aria-hidden="true">
+                    <div class="halo-input-ambient">
+                      <div class="halo-ambient-bottom"></div>
+                      <div class="halo-ambient-top"></div>
+                    </div>
+                    <div class="halo-input-orbs">
+                      <div class="halo-orb halo-orb-1"></div>
+                      <div class="halo-orb halo-orb-2"></div>
+                    </div>
+                  </div>
+                  <div class="halo-input-surface">
+                    <div class="halo-input-content">
+                      <input class="input-field halo-input-control" id="j-org" name="organization" placeholder="Enter your organisation’s name" autocomplete="organization" type="text" aria-labelledby="jq-org"/>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="journey-step" data-step="email" role="group" aria-labelledby="jq-email" hidden>
+                <h3 class="journey-q" id="jq-email">Where should we reply?</h3>
+                <div class="halo-input-shell" data-slot="halo-input-shell">
+                  <div class="halo-input-underglow" aria-hidden="true">
+                    <div class="halo-input-ambient">
+                      <div class="halo-ambient-bottom"></div>
+                      <div class="halo-ambient-top"></div>
+                    </div>
+                    <div class="halo-input-orbs">
+                      <div class="halo-orb halo-orb-1"></div>
+                      <div class="halo-orb halo-orb-2"></div>
+                    </div>
+                  </div>
+                  <div class="halo-input-surface">
+                    <div class="halo-input-content">
+                      <input class="input-field halo-input-control" id="j-email" name="email" placeholder="name@example.org" autocomplete="email" type="email" aria-labelledby="jq-email" required/>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label for="email">Email address (required)</label>
-                <div class="halo-input-shell" data-slot="halo-input-shell">
-                  <div class="halo-input-underglow" aria-hidden="true">
-                    <div class="halo-input-ambient">
-                      <div class="halo-ambient-bottom"></div>
-                      <div class="halo-ambient-top"></div>
-                    </div>
-                    <div class="halo-input-orbs">
-                      <div class="halo-orb halo-orb-1"></div>
-                      <div class="halo-orb halo-orb-2"></div>
-                    </div>
-                  </div>
-                  <div class="halo-input-surface">
-                    <div class="halo-input-content">
-                      <input class="input-field halo-input-control" id="email" name="email" autocomplete="email" type="email" required/>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div>
-                <label for="service">What do you need?</label>
-                <div class="halo-input-shell" data-slot="halo-input-shell">
-                  <div class="halo-input-underglow" aria-hidden="true">
-                    <div class="halo-input-ambient">
-                      <div class="halo-ambient-bottom"></div>
-                      <div class="halo-ambient-top"></div>
-                    </div>
-                    <div class="halo-input-orbs">
-                      <div class="halo-orb halo-orb-1"></div>
-                      <div class="halo-orb halo-orb-2"></div>
-                    </div>
-                  </div>
-                  <div class="halo-input-surface">
-                    <div class="halo-input-content">
-                      <select class="input-field halo-input-control" id="service" name="service">
-                        <option value="">Choose an option</option>
-<option>Film or photography</option>
-<option>Brand or design</option>
-<option>Campaign or social</option>
-<option>Report or publication</option>
-<option>Website or landing page</option>
-<option>Ongoing support</option>
-<option>School communications</option>
-<option>Not sure</option></select>
-                      <script>
-                        if (new URLSearchParams(location.search).get('service')?.toLowerCase() === 'education') {
-                          document.getElementById('service').value = 'School communications';
-                        }
-                      </script>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <label for="message">Tell us about the project (required)</label>
-              <div class="halo-input-shell" data-slot="halo-input-shell">
-                <div class="halo-input-underglow" aria-hidden="true">
-                  <div class="halo-input-ambient">
-                    <div class="halo-ambient-bottom"></div>
-                    <div class="halo-ambient-top"></div>
-                  </div>
-                  <div class="halo-input-orbs">
-                    <div class="halo-orb halo-orb-1"></div>
-                    <div class="halo-orb halo-orb-2"></div>
-                  </div>
-                </div>
-                <div class="halo-input-surface">
-                  <div class="halo-input-content">
-                    <textarea class="input-field halo-input-control resize-y min-h-[120px]" id="message" name="message" placeholder="What are you making, who needs to see it, and is there a deadline?" rows="5" required></textarea>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 border-t border-outline-variant/20">
-              <button class="btn-flip btn-flip-primary border-0" type="submit" aria-label="Send enquiry">
+            <div class="journey-nav">
+              <button type="button" class="journey-back" data-journey-back hidden>
+                <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Back
+              </button>
+              <button class="btn-flip btn-flip-primary border-0 journey-next" data-journey-next type="submit" aria-label="Continue">
                 <div class="flip-inner">
                   <div class="flip-slide flip-default">
-                    <span class="flip-label">Send enquiry</span>
+                    <span class="flip-label">Continue</span>
                     <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                   </div>
                   <div class="flip-slide flip-hover">
-                    <span class="flip-label">Send enquiry</span>
+                    <span class="flip-label">Continue</span>
                     <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                   </div>
                 </div>
@@ -397,6 +388,7 @@
   </script>
   <script src="script.js?v=r4"></script>
   <script src="/nav.js?v=n1" defer></script>
+  <script src="contact-journey.js?v=1" defer></script>
   <script>
     (() => {
       const panel = document.getElementById('hq-neighbourhood-map');

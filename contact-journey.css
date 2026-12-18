@@ -1,0 +1,126 @@
+/* ============================================================
+   Contact journey — one question at a time (contact.html)
+   Brand tokens only: Impact Night, Action Orange, Hope Yellow,
+   Collective Slate, Human White. See AGENTS.md / DESIGN.md.
+   ============================================================ */
+
+.journey { position: relative; }
+
+/* Progress */
+.journey-progress {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(9, 19, 31, 0.12);
+  overflow: hidden;
+  margin: 0 0 0.9rem;
+}
+.journey-progress-fill {
+  display: block;
+  height: 100%;
+  width: 20%;
+  border-radius: inherit;
+  background: #FF6B35;
+  transition: width 0.35s ease;
+}
+.journey-count {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #4B5058;
+  margin: 0 0 1.5rem;
+  scroll-margin-top: 6.5rem; /* clear the fixed header when scrolled into view */
+}
+
+/* Steps */
+.journey-step { margin: 0; }
+.journey-step.is-entering { animation: journey-in 0.32s ease both; }
+@keyframes journey-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.journey-q {
+  font-size: clamp(1.45rem, 2.4vw, 2rem) !important;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #09131F;
+  margin: 0 0 0.6rem !important;
+}
+.journey-optional {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #4B5058;
+  margin-left: 0.5rem;
+  vertical-align: 0.35em;
+}
+.journey-hint { color: #4B5058; margin: 0 0 1.25rem; }
+.journey-step .halo-input-shell { margin-top: 0.75rem; max-width: 34rem; }
+
+/* Option pills */
+.journey-options { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.25rem; }
+.journey-option {
+  appearance: none;
+  cursor: pointer;
+  border: 1.5px solid rgba(9, 19, 31, 0.28);
+  background: transparent;
+  color: #09131F;
+  border-radius: 999px;
+  padding: 0.72rem 1.25rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.journey-option:hover { border-color: #09131F; transform: translateY(-1px); }
+.journey-option[aria-pressed="true"] {
+  background: #FF6B35;
+  border-color: #FF6B35;
+  color: #09131F;
+  font-weight: 600;
+}
+
+/* Navigation row */
+.journey-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(9, 19, 31, 0.12);
+}
+.journey-back {
+  appearance: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #4B5058;
+  padding: 0.5rem 0;
+  transition: color 0.2s ease;
+}
+.journey-back:hover { color: #09131F; }
+.journey-back[hidden] { display: none; }
+.journey-nav .journey-next { margin-left: auto; }
+
+/* Finished state: only the status panel remains */
+.journey.is-done .journey-track,
+.journey.is-done .journey-nav,
+.journey.is-done .journey-progress,
+.journey.is-done .journey-count { display: none; }
+.journey.is-done #formStatus { margin-top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-step.is-entering { animation: none; }
+  .journey-progress-fill { transition: none; }
+  .journey-option,
+  .journey-option:hover { transform: none; }
+}
