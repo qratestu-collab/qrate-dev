@@ -1,145 +1,114 @@
-/* Homepage "What we make" photo-card carousel.
-   Native scroll-snap does the work; GSAP (when present and motion is allowed)
-   adds eased glides, mouse dragging, an entrance as the section scrolls in, and caption reveals. */
+/* Homepage "What we make": expanding photo panels.
+   Desktop: the active panel opens wide, the others wait as photo strips; hovering
+   or clicking a strip opens it. Phone (760px and below): a native scroll-snap row
+   of cards you swipe. Both advance on their own every few seconds and pause on
+   hover, keyboard focus, a hidden tab, off-screen, or the pause button.
+   Reduced motion starts paused. No library needed. */
 (() => {
   const gallery = document.querySelector('[data-work-gallery]');
   if (!gallery) return;
-  const track = gallery.querySelector('.wm-track');
-  const cards = [...track.querySelectorAll('.wm-card')];
-  if (cards.length < 2) return;
-  const bar = gallery.querySelector('.wm-progress span');
+  const row = gallery.querySelector('.wm-track');
+  const panels = [...row.querySelectorAll('.wm-panel')];
+  const n = panels.length;
+  if (n < 2) return;
+  const dots = gallery.querySelector('.wm-dots');
+  const pauseBtn = gallery.querySelector('.wm-pause');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let glide, aim = 0, active = 0;
+  const phone = matchMedia('(max-width: 760px)');
+  const DUR = 6000;
 
-  const canAnimate = () => !!window.gsap && !reduce.matches;
-  const max = () => Math.max(0, track.scrollWidth - track.clientWidth);
-  const leftOf = i => Math.min(max(), cards[i].offsetLeft - cards[0].offsetLeft);
-  const indexAt = left => {
-    if (left >= max() - 2) return cards.length - 1;
-    let best = 0;
-    cards.forEach((c, i) => { if (Math.abs(leftOf(i) - left) < Math.abs(leftOf(best) - left)) best = i; });
-    return best;
-  };
+  dots.innerHTML = panels.map(p => {
+    const name = p.querySelector('.wm-client').textContent.trim();
+    return `<button type="button" aria-label="Show ${name}"></button>`;
+  }).join('');
+  const dotBtns = [...dots.children];
 
-  const reveal = card => {
-    if (!canAnimate()) return;
-    const bits = card.querySelectorAll('.wm-client, h3, .wm-copy, .wm-chips li, .wm-link');
-    gsap.killTweensOf(bits);
-    gsap.fromTo(bits, { y: 16, autoAlpha: 0 }, {
-      y: 0, autoAlpha: 1, duration: .6, ease: 'power3.out', stagger: .05, delay: .25,
-      clearProps: 'transform,opacity,visibility',
+  let cur = 0, elapsed = 0, last = performance.now(), programmatic = false, scrollTimer;
+  let userPaused = reduce.matches;
+  const holds = new Set();
+
+  const mark = i => {
+    panels.forEach((p, k) => {
+      p.classList.toggle('is-active', k === i);
+      if (k !== i) p.style.removeProperty('--p');
+      p.querySelector('.wm-body').inert = !phone.matches && k !== i;
     });
+    dotBtns.forEach((d, k) => { d.classList.toggle('is-active', k === i); d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
   };
-
-  const sync = () => {
-    const left = glide ? aim : track.scrollLeft;
-    const i = indexAt(left);
-    const p = max() ? track.scrollLeft / max() : 1;
-    bar.style.transform = `scaleX(${1 / cards.length + p * (1 - 1 / cards.length)})`;
-    if (i !== active) { active = i; if (!glide) reveal(cards[i]); }
-    cards.forEach((c, n) => { c.classList.toggle('is-active', n === active); c.classList.toggle('is-before', n < active); });
-  };
-
-  const stopGlide = () => {
-    if (!glide) return;
-    glide.kill();
-    glide = null;
-    track.style.scrollSnapType = '';
-  };
-  const goTo = (i, duration = .9) => {
-    i = Math.max(0, Math.min(cards.length - 1, i));
-    const left = leftOf(i);
-    if (!canAnimate()) {
-      track.scrollTo({ left, behavior: reduce.matches ? 'auto' : 'smooth' });
-      return;
+  const padLeft = () => parseFloat(getComputedStyle(row).paddingLeft) || 0;
+  const show = (i, scroll = true) => {
+    i = (i + n) % n;
+    elapsed = 0;
+    if (i === cur && panels[i].classList.contains('is-active')) return;
+    cur = i;
+    mark(i);
+    if (phone.matches && scroll) {
+      programmatic = true;
+      row.scrollTo({ left: panels[i].offsetLeft - padLeft(), behavior: reduce.matches ? 'auto' : 'smooth' });
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => { programmatic = false; }, 800);
     }
-    stopGlide();
-    aim = left;
-    const target = indexAt(left);
-    if (target !== active) { active = target; reveal(cards[target]); }
-    track.style.scrollSnapType = 'none';
-    glide = gsap.to(track, {
-      scrollLeft: left, duration, ease: 'power3.inOut',
-      onUpdate: sync,
-      onComplete: () => { glide = null; track.style.scrollSnapType = ''; sync(); },
-    });
-    sync();
-  };
-  const current = () => indexAt(glide ? aim : track.scrollLeft);
-  const move = dir => {
-    const left = glide ? aim : track.scrollLeft;
-    if ((dir < 0 && left <= 2) || (dir > 0 && left >= max() - 2)) return;
-    goTo(current() + dir);
   };
 
-  const manual = dir => move(dir);
+  /* Desktop: hover or click a strip to open it */
+  panels.forEach((p, i) => {
+    p.addEventListener('pointerenter', e => { if (!phone.matches && e.pointerType === 'mouse') show(i); });
+    p.addEventListener('click', e => { if (!phone.matches && i !== cur) { e.preventDefault(); show(i); } });
+  });
+  dotBtns.forEach((d, i) => d.addEventListener('click', () => show(i)));
 
-  // A card at the side comes into focus first; a second click opens it.
-  cards.forEach((card, i) => card.addEventListener('click', e => {
-    const r = card.getBoundingClientRect(), t = track.getBoundingClientRect();
-    if (i === active || (r.left >= t.left - 2 && r.right <= t.right + 2 && i > active)) return; // fully in view: open it
+  /* Phone: a swipe of the user's own decides which card is current */
+  row.addEventListener('scroll', () => {
+    if (!phone.matches || programmatic) return;
+    const x = row.scrollLeft + padLeft();
+    let best = 0;
+    panels.forEach((p, k) => { if (Math.abs(p.offsetLeft - x) < Math.abs(panels[best].offsetLeft - x)) best = k; });
+    if (best !== cur) { cur = best; mark(best); }
+    elapsed = 0;
+  }, { passive: true });
+  phone.addEventListener('change', () => mark(cur));
+
+  /* Arrow keys */
+  gallery.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (e.target.closest('input, textarea')) return;
     e.preventDefault();
-    goTo(i);
-  }));
-  track.addEventListener('scroll', () => { if (!glide) sync(); }, { passive: true });
-  track.addEventListener('pointerdown', stopGlide, { passive: true });
-  track.addEventListener('wheel', e => { if (e.deltaX || e.shiftKey) stopGlide(); }, { passive: true });
-  track.addEventListener('keydown', e => {
-    if (e.target !== track || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-    e.preventDefault();
-    manual(e.key === 'ArrowLeft' ? -1 : 1);
+    show(cur + (e.key === 'ArrowRight' ? 1 : -1));
   });
 
-  /* Mouse drag (touch and trackpads scroll natively) */
-  let drag = null, dragged = false;
-  track.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    drag = { x: e.clientX, left: track.scrollLeft, moved: false, start: active };
-    dragged = false;
-  });
-  window.addEventListener('pointermove', e => {
-    if (!drag) return;
-    const dx = e.clientX - drag.x;
-    if (!drag.moved && Math.abs(dx) < 6) return;
-    if (!drag.moved) { drag.moved = true; track.classList.add('is-dragging'); }
-    track.scrollLeft = drag.left - dx;
-  });
-  window.addEventListener('pointerup', e => {
-    if (!drag) return;
-    const { moved, x, start } = drag;
-    drag = null;
-    track.classList.remove('is-dragging');
-    if (!moved) return;
-    dragged = true;
-    const dx = e.clientX - x, from = indexAt(track.scrollLeft);
-    goTo(Math.abs(dx) > 60 ? (dx < 0 ? Math.max(from, start + 1) : Math.min(from, start - 1)) : from);
-  });
-  track.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
-  track.addEventListener('dragstart', e => e.preventDefault());
-
-  reduce.addEventListener('change', e => { if (e.matches) stopGlide(); });
-  new ResizeObserver(sync).observe(track);
-
-  /* Entrance: cards rise in one after another the first time the section shows */
-  let entered = false;
-  const enter = () => {
-    if (entered || !canAnimate()) return;
-    entered = true;
-    gsap.from(cards, { y: 70, autoAlpha: 0, duration: 1.1, ease: 'power3.out', stagger: .1, clearProps: 'transform,opacity,visibility,transition',
-      onStart() { cards.forEach(c => { c.style.transition = 'none'; }); } });
-    cards.forEach((c, i) => {
-      const img = c.querySelector('.wm-img');
-      const z = parseFloat(getComputedStyle(img).getPropertyValue('--z')) || 1.12;
-      gsap.fromTo(img, { scale: z + .25, transition: 'none' },
-        { scale: z, duration: 1.7, ease: 'expo.out', delay: i * .1, clearProps: 'transform,transition' });
-    });
-  };
+  /* Autoplay */
+  const hold = (k, on) => { if (on) holds.add(k); else holds.delete(k); };
+  gallery.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold('hover', true); });
+  gallery.addEventListener('pointerleave', () => hold('hover', false));
+  row.addEventListener('touchstart', () => hold('touch', true), { passive: true });
+  row.addEventListener('touchend', () => { hold('touch', false); elapsed = 0; }, { passive: true });
+  gallery.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hold('focus', true); });
+  gallery.addEventListener('focusout', e => { if (!gallery.contains(e.relatedTarget)) hold('focus', false); });
+  document.addEventListener('visibilitychange', () => hold('hidden', document.hidden));
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) enter();
-    }, { threshold: 0 }).observe(track);
+    const io = new IntersectionObserver(([en]) => hold('off', !en.isIntersecting), { threshold: .25 });
+    io.observe(row);
   }
+  const syncPause = () => {
+    gallery.classList.toggle('is-paused', userPaused);
+    pauseBtn.setAttribute('aria-label', userPaused ? 'Play the slideshow' : 'Pause the slideshow');
+  };
+  pauseBtn.hidden = false;
+  pauseBtn.addEventListener('click', () => { userPaused = !userPaused; syncPause(); });
+  reduce.addEventListener('change', e => { if (e.matches) { userPaused = true; syncPause(); } });
 
+  const tick = now => {
+    if (!userPaused && holds.size === 0) {
+      elapsed += now - last;
+      if (elapsed >= DUR) show(cur + 1);
+    }
+    last = now;
+    panels[cur].style.setProperty('--p', Math.min(1, elapsed / DUR));
+    requestAnimationFrame(tick);
+  };
+
+  mark(0);
+  syncPause();
   gallery.classList.add('wm-ready');
-  sync();
+  requestAnimationFrame(tick);
 })();

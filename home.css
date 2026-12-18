@@ -157,85 +157,59 @@
   .qr-track { scroll-behavior: auto !important; }
 }
 
-/* 4b. What we make: photo-card carousel (behaviour in work-gallery.js) */
-.wm-gallery { position: relative; --wm-card: clamp(18rem, 32vw, 29rem); }
-.wm-controls { position: absolute; right: 0; top: -5.5rem; display: flex; align-items: center; gap: .5rem; }
-.wm-controls[hidden] { display: none; }
-.wm-controls button { display: inline-grid; place-items: center; min-width: 3rem; height: 3rem; padding: 0 1.1rem; border-radius: 999px; border: 1px solid rgba(9, 19, 31, .16); background: #fff; color: var(--night); font: 600 .9375rem/1 var(--body); cursor: pointer; transition: background .25s, color .25s, border-color .25s, transform .25s; }
-.wm-controls [data-prev], .wm-controls [data-next] { padding: 0; }
-.wm-controls button svg { width: 1.15rem; height: 1.15rem; }
-.wm-controls button:hover:not(:disabled) { background: var(--night); color: #fff; border-color: var(--night); }
-.wm-controls button:disabled { opacity: .35; cursor: default; }
-.wm-count { font: 500 .9375rem/1 var(--body); font-variant-numeric: tabular-nums; color: var(--slate); margin: 0 .5rem; }
-.wm-count b { color: var(--night); font-weight: 600; }
-
-.wm-track {
-  display: flex; gap: clamp(.85rem, 1.6vw, 1.5rem);
-  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-width: none;
-  /* bleed to the screen edges so neighbouring cards peek in */
-  /* first card lines up with the section's left edge; the end padding lets the last card reach it too */
-  --wm-edge: max(calc((100vw - 1320px) / 2), clamp(1.25rem, 4vw, 4rem));
-  margin-inline: calc(50% - 50vw); padding: 1rem calc(100vw - var(--wm-edge) - var(--wm-card)) 1.75rem var(--wm-edge);
-  scroll-padding-inline-start: var(--wm-edge);
-}
-.wm-track::-webkit-scrollbar { display: none; }
-.wm-track:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; border-radius: 28px; }
-.wm-card {
-  position: relative; flex: 0 0 var(--wm-card); aspect-ratio: 5 / 6; scroll-snap-align: start;
-  border-radius: 28px; overflow: hidden; isolation: isolate; background: var(--night); color: #fff;
-  box-shadow: 0 1px 2px rgba(9, 19, 31, .08), 0 18px 40px -18px rgba(9, 19, 31, .45);
-  transition: transform .6s var(--ease-out, cubic-bezier(.2, .8, .2, 1)), box-shadow .6s, opacity .6s;
-}
-/* cards already passed sit back a little */
-.wm-ready .wm-card.is-before { transform: scale(.94); opacity: .45; }
-.wm-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transform: scale(var(--z, 1.12)); transition: transform 1.2s var(--ease-out, cubic-bezier(.2, .8, .2, 1)); }
-.wm-card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(9, 19, 31, .38) 0%, rgba(9, 19, 31, 0) 22%, rgba(9, 19, 31, 0) 38%, rgba(9, 19, 31, .62) 62%, rgba(9, 19, 31, .94) 100%); }
-.wm-num, .wm-pill { position: absolute; top: 1.1rem; display: inline-flex; align-items: center; height: 2rem; padding: 0 .8rem; border-radius: 999px; font: 600 .8125rem/1 var(--body); }
-.wm-num { left: 1.1rem; background: rgba(250, 247, 245, .22); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
-.wm-pill { right: 1.1rem; background: var(--yellow); color: var(--night); }
-.wm-body { position: absolute; inset: auto 0 0 0; padding: 1.5rem 1.4rem 1.35rem; display: flex; flex-direction: column; align-items: flex-start; }
-.wm-client { font: 500 .8125rem/1.3 var(--body); color: rgba(250, 247, 245, .78); letter-spacing: .01em; }
-.wm-card h3 { margin: .35rem 0 0 !important; font: 600 clamp(1.45rem, 2.1vw, 1.85rem)/1.08 var(--body); letter-spacing: -.025em; color: #fff; text-wrap: balance; }
-.wm-copy { margin: .55rem 0 0 !important; font: 400 .9375rem/1.45 var(--body); color: rgba(250, 247, 245, .86); max-width: 34ch; }
-.wm-chips { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: .9rem 0 0 !important; padding: 0; }
-.wm-chips li { margin: 0; padding: .32rem .7rem; border: 1px solid rgba(250, 247, 245, .45); border-radius: 999px; font: 500 .75rem/1.2 var(--body); color: #fff; }
-.wm-link { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1rem; font: 600 .9375rem/1.2 var(--body); color: var(--yellow) !important; text-decoration: none !important; }
-.wm-link svg { width: 1rem; height: 1rem; transition: transform .3s; }
-.wm-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* whole card is the link */
-.wm-link:focus-visible { outline: none; }
-.wm-card:has(.wm-link:focus-visible) { outline: 3px solid var(--orange); outline-offset: 3px; }
-@media (hover: hover) {
-  .wm-card:not(.is-before):hover { transform: translateY(-6px); box-shadow: 0 1px 2px rgba(9, 19, 31, .08), 0 28px 50px -20px rgba(9, 19, 31, .55); }
-  .wm-card:hover .wm-img { transform: scale(calc(var(--z, 1.12) + .06)); }
-  .wm-card:hover .wm-link svg { transform: translateX(4px); }
-}
-.wm-progress { position: relative; height: 3px; width: min(16rem, 50%); margin: .75rem 0 0; border-radius: 3px; background: rgba(9, 19, 31, .12); overflow: hidden; }
-.wm-progress span { position: absolute; inset: 0; background: var(--orange); border-radius: inherit; transform-origin: 0 50%; transform: scaleX(.25); transition: transform .2s linear; }
-@media (max-width: 960px) {
-  .wm-gallery { --wm-card: clamp(17rem, 56vw, 26rem); }
-  .wm-controls { position: static; justify-content: flex-end; margin-bottom: 1rem; }
-}
-@media (max-width: 640px) {
-  .wm-gallery { --wm-card: 78vw; }
-  .wm-card { aspect-ratio: 4 / 5.4; }
-  .wm-ready .wm-card:not(.is-active) { transform: scale(.94); opacity: .7; }
-  .wm-ready .wm-card.is-before { opacity: .45; }
-  .wm-controls { justify-content: space-between; }
-  .wm-controls .wm-count { margin-right: auto; }
-  .wm-body { padding: 1.25rem 1.15rem 1.15rem; }
+/* 4b. What we make: expanding photo panels (behaviour in work-gallery.js).
+   Desktop: four panels in a row, the active one opens wide and the rest wait as
+   photo strips. Phone: a swipeable row of cards. Both advance on their own. */
+.wm-track { position: relative; display: flex; gap: clamp(.5rem, 1vw, .85rem); height: clamp(28rem, 44vw, 38rem); }
+.wm-panel { position: relative; flex: 1 1 0; min-width: 0; border-radius: clamp(16px, 2vw, 26px); overflow: hidden; background: var(--night); color: var(--white); isolation: isolate; transition: flex-grow 1s cubic-bezier(.7, 0, .2, 1); }
+.wm-ready .wm-panel:not(.is-active) { cursor: pointer; }
+.wm-panel.is-active { flex-grow: 5.2; }
+.wm-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: saturate(.55) brightness(.72); transform: scale(1.08); transition: transform 1.4s cubic-bezier(.16, 1, .3, 1), filter .8s; -webkit-user-drag: none; user-select: none; }
+.wm-panel.is-active .wm-img { filter: none; transform: scale(1); }
+.wm-panel:not(.is-active):hover .wm-img { filter: saturate(.85) brightness(.85); }
+.wm-panel::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(0deg, rgba(9, 19, 31, .9) 0%, rgba(9, 19, 31, .35) 42%, rgba(9, 19, 31, 0) 65%); }
+.wm-spine { position: absolute; left: 50%; bottom: 1.4rem; transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl; display: flex; align-items: center; gap: .7rem; font: 600 1rem/1 var(--display); white-space: nowrap; transition: opacity .35s; }
+.wm-spine::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--yellow); }
+.wm-panel.is-active .wm-spine { opacity: 0; }
+.wm-body { position: absolute; left: clamp(1.25rem, 3vw, 2.5rem); bottom: clamp(1.5rem, 3vw, 2.5rem); width: min(32rem, calc(100% - 2.5rem)); opacity: 0; transform: translateY(20px); visibility: hidden; transition: opacity .3s, transform .3s, visibility 0s .3s; }
+.wm-panel.is-active .wm-body { opacity: 1; transform: none; visibility: visible; transition: opacity .7s .45s, transform .9s .45s cubic-bezier(.16, 1, .3, 1), visibility 0s; }
+.wm-type { display: inline-block; padding: .5rem .75rem; border-radius: 999px; background: var(--yellow); color: var(--night); font: 600 .8125rem/1 var(--body); }
+.wm-panel h3 { margin: .9rem 0 .6rem !important; font: 700 clamp(1.8rem, 3.4vw, 3.1rem)/1 var(--display); letter-spacing: -.03em; color: #fff; text-wrap: balance; }
+.wm-copy { margin: 0 0 1rem !important; max-width: 38ch; font: 400 1rem/1.5 var(--body); color: rgba(250, 247, 245, .82); }
+.wm-link { display: inline-flex; align-items: center; gap: .45rem; font: 600 1rem/1.2 var(--body); color: var(--yellow); text-decoration: none; }
+.wm-link:hover { text-decoration: underline; text-underline-offset: .25em; }
+.wm-link svg { width: 1.05em; height: 1.05em; transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+.wm-link:hover svg { transform: translateX(4px); }
+.wm-client { margin: 1.1rem 0 0 !important; font: 400 .875rem/1.3 var(--body); color: rgba(250, 247, 245, .7); }
+.wm-panel > i { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--orange); transform-origin: left; transform: scaleX(0); }
+.wm-panel.is-active > i { transform: scaleX(var(--p, 0)); }
+.wm-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
+.qr-work .wm-foot .hq-all { margin-top: 0; }
+.wm-controls { display: flex; align-items: center; gap: .75rem; }
+.wm-dots { display: none; }
+.wm-pause { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid rgba(9, 19, 31, .3); background: none; color: var(--night); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.wm-pause:hover { background: var(--night); color: #fff; border-color: var(--night); }
+.wm-pause svg { width: 1rem; height: 1rem; }
+.wm-pause .wm-i-play, .wm-gallery.is-paused .wm-pause .wm-i-pause { display: none; }
+.wm-gallery.is-paused .wm-pause .wm-i-play { display: block; }
+.wm-pause[hidden] { display: none; }
+@media (max-width: 760px) {
+  .wm-track { --gut: clamp(1.25rem, 4vw, 3rem); height: auto; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); scroll-padding-inline: var(--gut); scrollbar-width: none; }
+  .wm-track::-webkit-scrollbar { display: none; }
+  .wm-panel, .wm-panel.is-active { flex: 0 0 86%; height: 30rem; scroll-snap-align: start; }
+  .wm-ready .wm-panel:not(.is-active) { cursor: default; }
+  .wm-img, .wm-panel:not(.is-active):hover .wm-img { filter: none; transform: none; }
+  .wm-spine, .wm-panel > i { display: none; }
+  .wm-body, .wm-panel.is-active .wm-body { opacity: 1; transform: none; visibility: visible; transition: none; width: auto; right: 1.25rem; left: 1.25rem; bottom: 1.4rem; }
+  .wm-panel h3 { font-size: 1.85rem; }
+  .wm-dots { display: flex; gap: .25rem; }
+  .wm-dots button { display: grid; align-items: center; width: 1.75rem; height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
+  .wm-dots button::after { content: ""; height: 4px; border-radius: 4px; background: rgba(9, 19, 31, .15); transition: background .3s; }
+  .wm-dots button.is-active::after { background: var(--orange); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wm-card, .wm-img, .wm-link svg, .wm-progress span, .hp-step-card { transition: none; }
-  .wm-card:hover, .wm-ready .wm-card:not(.is-active), .wm-ready .wm-card.is-before { transform: none; }
-  .wm-img { transform: scale(calc(var(--z, 1.12) - .12)); }
+  .wm-panel, .wm-img, .wm-spine, .wm-body, .wm-panel.is-active .wm-body, .wm-link svg, .hp-step-card { transition: none; }
 }
-
-/* Carousel without buttons: drag with a mouse, swipe on touch */
-.wm-track { cursor: grab; }
-.wm-track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-.wm-track.is-dragging .wm-card { pointer-events: none; }
-.wm-img { -webkit-user-drag: none; user-select: none; }
 .page-index main .qr-work { padding-bottom: clamp(2rem, 4vw, 3.5rem); }
 .qr-work .hq-all { margin-top: 1.75rem; }
 
